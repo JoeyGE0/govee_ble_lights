@@ -1,0 +1,21 @@
+{
+    "domain": "govee-ble-lights",
+    "name": "Govee BLE Lights (Community Fork)",
+    "integration_type": "hub",
+    "bluetooth": [
+        { "local_name": "Govee_*", "connectable": true },
+        { "local_name": "GBK_*", "connectable": true },
+        { "local_name": "ihoment_*", "connectable": true },
+        {
+            "service_uuid": "00010203-0405-0607-0809-0a0b0c0d2b11", "connectable": true
+        }
+    ],
+    "codeowners": ["@JoeyGE0"],
+    "requirements": ["bleak-retry-connector"],
+    "dependencies": ["bluetooth_adapters", "network"],
+    "issue_tracker": "https://github.com/JoeyGE0/govee_ble_lights/issues",
+    "documentation": "https://github.com/JoeyGE0/govee_ble_lights",
+    "config_flow": true,
+    "iot_class": "local_push",
+    "version": "0.2.0"
+}
