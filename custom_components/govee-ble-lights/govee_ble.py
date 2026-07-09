@@ -320,22 +320,11 @@ class GoveeBLE:
 
     @staticmethod
     def rgb_color_payload(model: str, red: int, green: int, blue: int) -> list[int]:
-        """Build a colour-command payload for the given model."""
-        if model in GoveeBLE.BLE_H612X_MODELS:
-            return [
-                GoveeBLE.LEDMode.MANUAL_H612X,
-                red,
-                green,
-                blue,
-                0x00,
-                0x00,
-                0x00,
-                0x00,
-                0x00,
-                0x00,
-                0x00,
-                0x00,
-            ]
+        """Build a colour-command payload (manual 0x02 RGB).
+
+        H6125/H6126 use the same manual colour mode as other Govee strips;
+        the ark626 0x0d extended payload does not work on all H612x hardware.
+        """
         return [GoveeBLE.LEDMode.MANUAL, red, green, blue]
 
     @staticmethod

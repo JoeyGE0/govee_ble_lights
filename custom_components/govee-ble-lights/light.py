@@ -497,7 +497,39 @@ class GoveeBluetoothLight(LightEntity):
                 len(self._effect_map) if self._effect_map else 0,
             )
 
-            if not effect:
+            if effect == EFFECT_OFF:
+                red, green, blue = self._rgb_color or (255, 255, 255)
+                if self._is_segmented:
+                    await GoveeBLE.send_single_packet(
+                        self._client,
+                        GoveeBLE.LEDCommand.COLOR,
+                        [
+                            GoveeBLE.LEDMode.SEGMENTS,
+                            0x01,
+                            red,
+                            green,
+                            blue,
+                            0x00,
+                            0x00,
+                            0x00,
+                            0x00,
+                            0x00,
+                            0xFF,
+                            0x7F,
+                        ],
+                    )
+                else:
+                    await GoveeBLE.send_single_packet(
+                        self._client,
+                        GoveeBLE.LEDCommand.COLOR,
+                        GoveeBLE.rgb_color_payload(self._model, red, green, blue),
+                    )
+                self._current_effect = EFFECT_OFF
+                await GoveeBLE.send_single_packet(
+                    self._client, GoveeBLE.LEDCommand.POWER, [0x1]
+                )
+                self._state = True
+            elif not effect:
                 _LOGGER.warning("Effect name is empty, skipping")
             elif not self._effect_map:
                 _LOGGER.warning(
